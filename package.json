@@ -1,0 +1,42 @@
+{
+  "name": "@xd-system/mcp-docs-server",
+  "version": "0.1.0",
+  "description": "MCP server for providing XD System documentation to coding agents",
+  "type": "module",
+  "bin": {
+    "mcp-docs-server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "documents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xd-system/mcp-docs-server.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc && npm run copy-documents",
+    "copy-documents": "node -e \"require('fs').cpSync('documents', 'dist/documents', {recursive: true})\"",
+    "dev": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "documentation",
+    "xd-system"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  }
+}

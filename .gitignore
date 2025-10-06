@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.npmrc
+.task/
+.serena/
+.mcp.json
+.claude/
